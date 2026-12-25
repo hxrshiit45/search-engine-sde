@@ -1,5 +1,6 @@
 import { tokenize } from "./tokenizer";
 import { STOP_WORDS } from "./stopwords";
+import { stemmer } from 'stemmer';
 
 export function analyze(text){
     // clean the text into list of words
@@ -16,7 +17,7 @@ export function analyze(text){
         }
 
         //keep the word with its original position
-        result.push({ term: words[i], position: i});
+        result.push({ term: stemmer(words[i]), position: i });
     }
     //hand back the finished list
     return result;
