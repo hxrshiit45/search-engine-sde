@@ -22,3 +22,18 @@ test('returns empty list for empty or all-stop-word text', () => {
 test('handles invalid input', () => {
   expect(analyze(null)).toEqual([]);
 });
+
+test('stems words to their root form', () => {
+  expect(analyze('The cats are running')).toEqual([
+    { term: 'cat', position: 1 },
+    { term: 'run', position: 3 },
+  ]);
+});
+
+test('different forms of a word become the same term', () => {
+  expect(analyze('connected connection connecting')).toEqual([
+    { term: 'connect', position: 0 },
+    { term: 'connect', position: 1 },
+    { term: 'connect', position: 2 },
+  ]);
+});
